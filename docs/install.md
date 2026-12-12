@@ -11,7 +11,7 @@ eSign Web Forms installs like any Frappe app. It adds fields to two standard Doc
 ## Before you start
 
 - A bench with Frappe v16 and a System Manager login on the site.
-- Node 24 or newer and yarn on the machine that builds the app. `bench build` runs the app's `yarn build`, which bundles the signature fonts.
+- Node 24 or newer and pnpm on the machine that builds the app; `corepack enable` installs the pnpm version named in `package.json`. `bench build` runs the app's `pnpm run build`, which bundles the signature fonts.
 - Background workers running on the bench (`bench start` in development, the `worker` processes in production). Without them nothing is signed: the PDF and the audit record are written by jobs on the `short` queue.
 - Outgoing email set up on the site, if staff will send signing requests from the desk.
 
