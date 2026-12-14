@@ -858,10 +858,10 @@ signal-exit@^4.0.1:
   resolved "https://registry.yarnpkg.com/signal-exit/-/signal-exit-4.1.0.tgz#952188c1cbd546070e2dd20d0f41c0ae0530cb04"
   integrity sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==
 
-signature_pad@^5.1.8:
-  version "5.1.8"
-  resolved "https://registry.yarnpkg.com/signature_pad/-/signature_pad-5.1.8.tgz#b15ea159799444b1aa22d59f36424b4cd115e85f"
-  integrity sha512-OlLrtsQhr/c4KesnhlcHHkTkllBDg+TqBoOeq8eoig9F29gkOkVoCIize3OKYCZ7jyxBH1SJEvUI+A0nMnedkw==
+signature_pad@^5.1.9:
+  version "5.1.9"
+  resolved "https://registry.yarnpkg.com/signature_pad/-/signature_pad-5.1.9.tgz#e6f0145d008e0cde46327179953743fb03edbb27"
+  integrity sha512-APnSztiw0vu8QHIErCv6+8GcqZHImLaq4nnQSvPaUaN8KjevB78OqnQMI0qTpO61JwsDJiungHsSNEY5P+fI+w==
 
 source-map-js@^1.2.1:
   version "1.2.1"
