@@ -23,7 +23,7 @@
 		"@fontsource/great-vibes": "^5.3.1",
 		"@fontsource/pacifico": "^5.3.1",
 		"hast-util-to-dom": "^4.1.0",
-		"signature_pad": "^5.1.8"
+		"signature_pad": "^5.1.9"
 	},
 	"devDependencies": {
 		"@types/hast": "^3.0.4",
