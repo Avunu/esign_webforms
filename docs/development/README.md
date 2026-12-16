@@ -10,24 +10,24 @@ This page is for people changing the app. [How it works](architecture.md) explai
 
 ## Set up
 
-The repository is a frappe-nix app. Its dev shell gives you Node 24, yarn, the Python tools, the git hooks and a dev bench in `.frappe-nix/bench` with the app installed:
+The repository is a frappe-nix app. Its dev shell gives you Node 24, pnpm, yarn, the Python tools, the git hooks and a dev bench in `.frappe-nix/bench` with the app installed:
 
 ```bash
 nix develop --no-pure-eval
 ```
 
-`direnv allow` does the same each time you enter the folder. Outside Nix you need a bench with Frappe v16, Node 24 or newer and yarn, with the app in the bench's `apps/` folder.
+`direnv allow` does the same each time you enter the folder. Outside Nix you need a bench with Frappe v16, Node 24 or newer, pnpm and yarn (`bench build` runs the app's `yarn build`), with the app in the bench's `apps/` folder.
 
 ## Commands
 
 | Command                            | What it does                                                                                                                  |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `yarn build`                       | Builds the signature fonts with Vite, then registers them in the bench's `sites/assets/assets.json` (skipped outside a bench) |
+| `pnpm build`                       | Builds the signature fonts with Vite, then registers them in the bench's `sites/assets/assets.json` (skipped outside a bench) |
 | `bench build --app esign_webforms` | Builds the desk, control and web bundles with Frappe's esbuild, then runs `yarn build`                                        |
-| `yarn typecheck`                   | Type-checks the TypeScript                                                                                                    |
-| `yarn lint` / `yarn format`        | Runs oxlint and oxfmt                                                                                                         |
-| `yarn lint:css`                    | Runs stylelint on the stylesheets                                                                                             |
-| `yarn check`                       | All of the above checks, as the git hooks run them                                                                            |
+| `pnpm typecheck`                   | Type-checks the TypeScript                                                                                                    |
+| `pnpm lint` / `pnpm format`        | Runs oxlint and oxfmt                                                                                                         |
+| `pnpm lint:css`                    | Runs stylelint on the stylesheets                                                                                             |
+| `pnpm check`                       | All of the above checks, as the git hooks run them                                                                            |
 | `frappe-test --reuse-site`         | Runs the Python tests on the dev site, with coverage                                                                          |
 | `frappe-shots`                     | Rebuilds the demo site (`esign_webforms/demo.py`) and retakes the screenshots in `docs/screenshots/`                          |
 
@@ -80,7 +80,7 @@ bench --site <TEST_SITE> set-config allow_tests true
 bench --site <TEST_SITE> run-tests --app esign_webforms
 ```
 
-In the dev shell, `frappe-test --reuse-site` runs the same tests with coverage of the app alone (the floor is `fail_under` in `pyproject.toml`). There are no JavaScript unit tests; `yarn typecheck`, `yarn lint` and `yarn format:check` are the front-end gates.
+In the dev shell, `frappe-test --reuse-site` runs the same tests with coverage of the app alone (the floor is `fail_under` in `pyproject.toml`). There are no JavaScript unit tests; `pnpm typecheck`, `pnpm lint` and `pnpm format:check` are the front-end gates.
 
 ## Continuous integration and releases
 

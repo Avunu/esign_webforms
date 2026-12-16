@@ -70,3 +70,6 @@ exclude = [".venv/", "node_modules/", ".frappe-nix/", ".dev-dist/", ".devenv/", 
 [tool.test_utils.static-analysis]
 # esign.*: the old dotted paths the rename shim in hooks.py maps to this package.
 whitelist = ["frappe.*", "esign.*"]
+
+[tool.frappe-nix.metadata]
+package-manager = "" # app-owned: pnpm is pinned in devEngines.packageManager, which yarn 1 accepts beside the derived yarn.lock
