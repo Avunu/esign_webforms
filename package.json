@@ -7,7 +7,7 @@
 	"type": "module",
 	"scripts": {
 		"build": "vite build && node scripts/vite-register.mjs",
-		"npx-upgrade": "npx npm-check-updates -u && yarn install",
+		"npx-upgrade": "npx npm-check-updates -u && pnpm install",
 		"format": "oxfmt",
 		"format:check": "oxfmt --check",
 		"lint": "oxlint",
@@ -15,7 +15,7 @@
 		"typecheck": "tsc --build tsconfig.json",
 		"lint:py": "uv run --frozen --project tools ruff check . && uv run --frozen --project tools ruff format --check .",
 		"typecheck:py": "uv run --frozen --project tools ty check --python \"${FRAPPE_BENCH_ROOT:-.frappe-nix/bench}/env\"",
-		"check": "yarn -s format:check && yarn -s lint && yarn -s lint:css && yarn -s typecheck"
+		"check": "pnpm -s run format:check && pnpm -s run lint && pnpm -s run lint:css && pnpm -s run typecheck"
 	},
 	"dependencies": {
 		"@fontsource/caveat": "^5.3.1",
@@ -36,10 +36,15 @@
 		"typescript": "^7.0.2",
 		"vite": "^8.4.2"
 	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.29.0"
+		}
+	},
 	"engines": {
 		"node": ">=24"
 	},
-	"packageManager": "yarn@1.22.22",
 	"frappe": {
 		"major": "16",
 		"branch": "version-16"
