@@ -1537,6 +1537,9 @@ def accept(web_form: str, data: str, esign_consent: str | int | None = None):
 	if not getattr(wf, "esign_enabled", False):
 		return base_accept(web_form, json.dumps(form))
 
+	# Unpublishing takes the form offline for direct calls too, as in frappe's own accept
+	wf.raise_if_unpublished()
+
 	# For eSign forms, we need to handle permissions specially
 	doctype = wf.doc_type
 	user = frappe.session.user
@@ -1651,6 +1654,11 @@ def accept(web_form: str, data: str, esign_consent: str | int | None = None):
 					title=f"eSign: Failed to set field {wf.esign_update_field} on {doc.doctype}",
 					message=str(e),
 				)
+
+		# The web form's own rules (required fields, the signature among them, and the Email, Phone,
+		# Name and URL types), which the document's validation does not know. The browser checks
+		# them as well, but a direct call does not go through it.
+		wf.validate_submission(doc, uploaded_fields={fieldname for fieldname, _data in files})
 
 		# Set docstatus for submission if configured (before save)
 		should_submit = (
