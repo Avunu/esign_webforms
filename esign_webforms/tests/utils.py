@@ -136,6 +136,17 @@ def ensure_user(email: str, roles: list[str] | None = None) -> None:
 		cast(User, user).add_roles(*roles)
 
 
+def user_id(email: str) -> str:
+	"""The user's ID: the email itself up to Frappe 16, a random one from 17 on."""
+	return str(frappe.db.get_value("User", {"email": email}))
+
+
+def log_exists(doctype: str, filters: dict[str, Any]) -> bool:
+	"""Whether a log has such an entry. Frappe 17 keeps the logs outside the site's database,
+	where frappe.db.exists does not look."""
+	return bool(frappe.get_all(doctype, filters=filters, limit=1))
+
+
 def make_web_form(**kwargs: Any) -> Document:
 	"""An eSign-enabled web form on the test doctype, replacing any left by an earlier test."""
 	if frappe.db.exists("Web Form", {"route": WEB_FORM_ROUTE}):

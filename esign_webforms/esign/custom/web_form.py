@@ -22,9 +22,11 @@ from frappe.model.document import Document
 from frappe.rate_limiter import rate_limit
 from frappe.twofactor import get_qr_svg_code
 from frappe.types import DF
-from frappe.utils import cint, escape_html, get_frappe_version, now, validate_email_address
+from frappe.utils import cint, escape_html, now, validate_email_address
 from frappe.website.doctype.web_form.web_form import WebForm as BaseWebForm
 from frappe.www.printview import validate_print_permission
+
+from esign_webforms.esign import audit_json, session_user_email
 
 # The field types "Set Property After Response" (esign_update_field) can set; web_form.js
 # offers only these.
@@ -41,6 +43,11 @@ SIGNER_NAME_LENGTH = 140
 # The signing link's parameter that binds its `email` parameter to the document: an HMAC of
 # the document and the address, keyed with a secret derived from the site's encryption key.
 EMAIL_BINDING_PARAM = "email_sig"
+
+# The events (Send Alert On) of a Notification this app sends itself: the ones frappe never
+# sends on its own, Custom, which Frappe 17 no longer has, and a Method of the site's choosing.
+# web_form.js offers only these.
+NOTIFICATION_EVENTS = ("Custom", "Method")
 
 # How a recorded signer email was verified (AuditData.verified_via).
 VERIFIED_VIA_LINK = "recipient link"
@@ -159,7 +166,7 @@ def _find_email_fieldname(wf: EsignWebForm) -> str | None:
 
 	Returns the fieldname if found, otherwise ``None``.
 	"""
-	meta = frappe.get_meta(wf.doc_type)
+	meta = frappe.get_meta(str(wf.doc_type))
 	for field in wf.web_form_fields:
 		fieldname = _fieldname(field)
 		if field.fieldtype == "Data" and fieldname:
@@ -384,7 +391,7 @@ class EsignWebForm(BaseWebForm):
 		key = frappe.form_dict.get("key", "")
 
 		# Get document without permission check - we'll validate via share key
-		doc = frappe.get_doc(self.doc_type, cur_doc_name)
+		doc = frappe.get_doc(str(self.doc_type), cur_doc_name)
 
 		# Validate access via share key or fallback to standard permissions. The document is
 		# only marked permission-free afterwards: frappe's website permission check (part of
@@ -399,7 +406,7 @@ class EsignWebForm(BaseWebForm):
 		# Verified Email, a link without a valid binding is refused here.
 		email_param = frappe.form_dict.get("email", "")
 		bound_email = _require_bound_email(
-			self, self.doc_type, cur_doc_name, email_param, frappe.form_dict.get(EMAIL_BINDING_PARAM)
+			self, str(self.doc_type), cur_doc_name, email_param, frappe.form_dict.get(EMAIL_BINDING_PARAM)
 		)
 		lock_email = bool(bound_email and self.esign_require_verified_email)
 		email_fieldname = _email_fieldname(self)
@@ -494,8 +501,6 @@ class EsignWebForm(BaseWebForm):
 					f"/api/method/esign_webforms.esign.custom.web_form.download_signed_pdf?{params}"
 				)
 				context.signed_pdf_name = signed_pdf.get("file_name")
-
-		context.frappe_version = get_frappe_version()
 
 		return context
 
@@ -669,10 +674,10 @@ def _send_esign_notification(
 			)
 			return
 
-		if notification.event != "Custom":
+		if notification.event not in NOTIFICATION_EVENTS:
 			frappe.log_error(
-				title="eSign: Notification event not Custom",
-				message=f"Notification '{notification_name}' event is '{notification.event}', expected 'Custom'",
+				title="eSign: Notification event not Custom or Method",
+				message=f"Notification '{notification_name}' event is '{notification.event}', expected one of {', '.join(NOTIFICATION_EVENTS)}",
 			)
 			return
 
@@ -893,7 +898,7 @@ def record_signature(
 		file_doc = cast(File, frappe.get_doc("File", file_name))
 
 		# Create Communication record for timeline display with audit data as JSON
-		audit_content = json.dumps(
+		audit_content = audit_json(
 			{
 				**audit_data,
 				"pdf_hash": pdf_hash,
@@ -1121,7 +1126,7 @@ def get_esign_link(
 
 
 # Reviewed guest endpoint: validate_esign_access needs the share key, or the web form's or print permission.
-@frappe.whitelist(allow_guest=True)  # nosemgrep: guest-whitelisted-method
+@frappe.whitelist(methods=["GET", "POST"], allow_guest=True)  # nosemgrep: guest-whitelisted-method
 @rate_limit(key="web_form", limit=30, seconds=60)
 def get_print_html(
 	doctype: str, docname: str, print_format: str = "standard", key: str = "", web_form: str = ""
@@ -1199,7 +1204,7 @@ def get_print_html(
 
 
 # Reviewed guest endpoint: validate_esign_access needs the share key, or the web form's or print permission.
-@frappe.whitelist(allow_guest=True)  # nosemgrep: guest-whitelisted-method
+@frappe.whitelist(methods=["GET"], allow_guest=True)  # nosemgrep: guest-whitelisted-method
 @rate_limit(key="esign_download", limit=20, seconds=60)
 def download_signed_pdf(doctype: str, docname: str, key: str = "", web_form: str = ""):
 	"""Download a signed PDF attachment with key-based access validation.
@@ -1417,8 +1422,9 @@ def _collect_audit_data(
 				signer_email = str(field_value) if field_value else None
 
 	# 4. Fall back to the logged-in user
-	if not signer_email and frappe.session.user and frappe.session.user != "Guest":
-		signer_email = frappe.session.user
+	user_email = session_user_email()
+	if not signer_email and user_email:
+		signer_email = user_email
 
 	verified = bool(bound_email and _normalize_email(signer_email) == _normalize_email(bound_email))
 
@@ -1428,8 +1434,8 @@ def _collect_audit_data(
 		signer_name = signer_name[:SIGNER_NAME_LENGTH]
 	elif (
 		not _signer_fieldname(wf, "esign_signer_name_field")
-		and frappe.session.user != "Guest"
-		and _normalize_email(signer_email) == _normalize_email(frappe.session.user)
+		and user_email
+		and _normalize_email(signer_email) == _normalize_email(user_email)
 	):
 		# No name field to type into: a logged-in user signing as themselves is named after
 		# their own User record, never after one an address points to.
@@ -1511,7 +1517,7 @@ def _enqueue_print_attachment(
 
 # Reviewed guest endpoint, as frappe's own web form accept: an update needs the share key or
 # a write permission, and a new document only what the web form allows.
-@frappe.whitelist(allow_guest=True)  # nosemgrep: guest-whitelisted-method
+@frappe.whitelist(methods=["POST", "PUT"], allow_guest=True)  # nosemgrep: guest-whitelisted-method
 @rate_limit(key="web_form", limit=10, seconds=60)
 def accept(web_form: str, data: str, esign_consent: str | int | None = None):
 	"""Custom accept function for eSign web forms that properly handles Guest permissions.
@@ -1541,7 +1547,7 @@ def accept(web_form: str, data: str, esign_consent: str | int | None = None):
 	wf.raise_if_unpublished()
 
 	# For eSign forms, we need to handle permissions specially
-	doctype = wf.doc_type
+	doctype = str(wf.doc_type)
 	user = frappe.session.user
 
 	# Extract key from referrer for permission validation
