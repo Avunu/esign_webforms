@@ -12,9 +12,8 @@ For license information, please see license.txt-->
 Electronic signatures on Frappe documents through web forms, with signed PDFs
 
 [![CI](https://github.com/Avunu/esign_webforms/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Avunu/esign_webforms/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/Avunu/esign_webforms)](https://github.com/Avunu/esign_webforms/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](license.txt)
-[![Frappe v16](https://img.shields.io/badge/Frappe-v16-blue)](https://github.com/frappe/frappe/tree/version-16)
+[![Frappe v17](https://img.shields.io/badge/Frappe-v17-blue)](https://github.com/frappe/frappe/tree/develop)
 [![Documentation](https://img.shields.io/badge/docs-docs.avunu.net-blue)](https://docs.avunu.net/esign-webforms/)
 
 <picture>
@@ -49,9 +48,9 @@ Full documentation: [docs.avunu.net/esign-webforms/docs/](https://docs.avunu.net
 
 ## Compatibility
 
-| Frappe | Branch       |
-| ------ | ------------ |
-| v16    | `version-16` |
+| Frappe | Branch    |
+| ------ | --------- |
+| v17    | `develop` |
 
 <!-- frappe-nix:end compatibility -->
 
@@ -60,7 +59,7 @@ Full documentation: [docs.avunu.net/esign-webforms/docs/](https://docs.avunu.net
 ## Installation
 
 ```bash
-bench get-app https://github.com/Avunu/esign_webforms --branch version-16
+bench get-app https://github.com/Avunu/esign_webforms --branch develop
 bench --site <site> install-app esign_webforms
 ```
 

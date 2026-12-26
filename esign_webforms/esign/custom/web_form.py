@@ -1147,11 +1147,13 @@ def get_print_html(
 	Returns:
 		PrintHtmlResponse with print_html and print_style
 	"""
+	from frappe.utils.print_format_generator import PrintFormatGenerator
 	from frappe.www.printview import (
-		get_print_format_doc,
 		get_print_style,
 		get_rendered_template,
+		resolve_print_format,
 		set_link_titles,
+		validate_print,
 	)
 
 	# set the key, if provided
@@ -1172,21 +1174,25 @@ def get_print_html(
 	# msgprint warnings for a Guest holding a valid key.
 	frappe.flags.ignore_print_permissions = True
 
-	# Get print format document
-	meta = frappe.get_meta(doctype)
-	print_format_doc = get_print_format_doc(print_format, meta=meta)
-	set_link_titles(doc)
-
-	# Get rendered print HTML
-	print_html = get_rendered_template(
-		doc=doc,
-		print_format=print_format_doc,
-		meta=meta,
-		trigger_print=False,
-		no_letterhead=bool(frappe.form_dict.get("no_letterhead")),
-		letterhead=frappe.form_dict.get("letterhead"),
-		settings=None,
-	)
+	# As frappe.www.printview.get_html_and_style: the default print, and the formats made with
+	# the builder, come from the print format generator, the others from their own template.
+	print_format_doc, is_built = resolve_print_format(print_format, frappe.get_meta(doctype), doc)
+	letterhead = frappe.form_dict.get("letterhead")
+	no_letterhead = bool(frappe.form_dict.get("no_letterhead"))
+	if is_built:
+		validate_print(doc)
+		print_html = PrintFormatGenerator(
+			print_format_doc, doc, letterhead, no_letterhead=no_letterhead
+		).get_html_preview()
+	else:
+		set_link_titles(doc)
+		print_html = get_rendered_template(
+			doc=doc,
+			print_format=print_format_doc,
+			meta=doc.meta,
+			no_letterhead=no_letterhead,
+			letterhead=letterhead,
+		)
 
 	# Get print styles
 	print_style = get_print_style(
@@ -1613,8 +1619,18 @@ def accept(web_form: str, data: str, esign_consent: str | int | None = None):
 		meta = frappe.get_meta(doctype)
 
 		is_new = not form.name
+		if (
+			is_new
+			and wf.login_required
+			and not wf.anonymous
+			and not wf.allow_multiple
+			and wf.get_user_response()
+		):
+			frappe.throw(_("You have already submitted a response to this form"))
 		# For eSign forms, always get doc with ignore_permissions since we validated the key
 		doc = frappe.get_doc(doctype, form.name) if form.name else frappe.new_doc(doctype)
+
+		doc.flags.uploaded_by = user
 
 		# Set ignore_mandatory flag if allow_incomplete is enabled
 		if wf.allow_incomplete:
@@ -1733,4 +1749,4 @@ def accept(web_form: str, data: str, esign_consent: str | int | None = None):
 	# Clean up any local message log
 	frappe.local.message_log = []
 
-	return doc
+	return doc.copy_with_fieldlevel_read_permissions()

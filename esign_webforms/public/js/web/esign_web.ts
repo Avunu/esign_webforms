@@ -9,8 +9,8 @@
  */
 // Side-effect imports: each module registers itself or emits CSS and font files.
 // oxlint-disable import/no-unassigned-import
-import "frappe/public/js/bootstrap-4-web.bundle.js";
 import "frappe/public/js/controls.bundle.js";
+import "frappe/public/js/text_editor.bundle.js";
 import "frappe/public/js/dialog.bundle.js";
 import "frappe/public/js/frappe/ui/keyboard.js";
 import "frappe/public/js/frappe/utils/datetime.js";
