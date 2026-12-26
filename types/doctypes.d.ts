@@ -57,14 +57,16 @@ declare global {
 			title?: string | null;
 			/** Route · Data */
 			route?: string | null;
-			/** Select DocType · Link → DocType */
-			doc_type?: string | null;
-			/** Module · Link → Module Def */
-			module?: string | null;
 			/** Is standard · Check */
 			is_standard?: 0 | 1;
 			/** Published · Check */
 			published?: 0 | 1;
+			/** Select DocType · Link → DocType */
+			doc_type?: string | null;
+			/** Module · Link → Module Def */
+			module?: string | null;
+			/** Created New DocType · Check */
+			created_new_doctype?: 0 | 1;
 			/** Login required · Check */
 			login_required?: 0 | 1;
 			/** Allow editing after submit · Check */
@@ -83,7 +85,7 @@ declare global {
 			show_attachments?: 0 | 1;
 			/** Allow incomplete forms · Check */
 			allow_incomplete?: 0 | 1;
-			/** Introduction · Text Editor */
+			/** Description · Text Editor */
 			introduction_text?: string | null;
 			/** Web Form Fields · Table → Web Form Field */
 			web_form_fields: FrappeChildRow<"Web Form Field">[];
@@ -107,7 +109,7 @@ declare global {
 			apply_document_permissions?: 0 | 1;
 			/** Show list · Check */
 			show_list?: 0 | 1;
-			/** Title · Data */
+			/** List title · Data */
 			list_title?: string | null;
 			/** List Columns · Table → Web Form List Column */
 			list_columns: FrappeChildRow<"Web Form List Column">[];
@@ -127,14 +129,14 @@ declare global {
 			anonymous?: 0 | 1;
 			/** Condition JSON · JSON */
 			condition_json?: unknown;
-			/** Dynamic Filters JSON · JSON */
-			dynamic_filters_json?: unknown;
 			/** Hide navbar · Check */
 			hide_navbar?: 0 | 1;
 			/** Hide footer · Check */
 			hide_footer?: 0 | 1;
 			/** Allowed embedding domains · Small Text */
 			allowed_embedding_domains?: string | null;
+			/** Dynamic Filters JSON · JSON */
+			dynamic_filters_json?: unknown;
 			/** Key required · Check */
 			key_required?: 0 | 1;
 			/** Enable eSign · Check · Custom Field, esign_webforms/esign_webforms/esign/custom/web_form.json */
@@ -172,7 +174,7 @@ declare global {
 			/** Field · Select */
 			fieldname?: string | null;
 			/** Fieldtype · Select */
-			fieldtype?: "Attach" | "Attach Image" | "Check" | "Currency" | "Color" | "Data" | "Date" | "Datetime" | "Duration" | "Float" | "HTML" | "Int" | "Link" | "Password" | "Phone" | "Rating" | "Select" | "Signature" | "Small Text" | "Text" | "Text Editor" | "Table" | "Time" | "Section Break" | "Column Break" | "Page Break" | "" | null;
+			fieldtype?: "Autocomplete" | "Attach" | "Attach Image" | "Barcode" | "Check" | "Code" | "Color" | "Column Break" | "Currency" | "Data" | "Date" | "Datetime" | "Duration" | "Dynamic Link" | "Float" | "Geolocation" | "Heading" | "HTML" | "HTML Editor" | "Icon" | "Image" | "Int" | "JSON" | "Link" | "Long Text" | "Markdown Editor" | "Page Break" | "Password" | "Percent" | "Phone" | "Read Only" | "Rating" | "Section Break" | "Select" | "Signature" | "Small Text" | "Table" | "Table MultiSelect" | "Text" | "Text Editor" | "Time" | "" | null;
 			/** Custom Label · Data */
 			label?: string | null;
 			/** Allow Read On All Link Options · Check */
