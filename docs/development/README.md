@@ -3,7 +3,7 @@ title: Develop eSign Web Forms
 description: Set up the dev shell, build the bundles and fonts, run the tests and checks, and see what CI and the release flow do.
 nav_title: Development
 order: 9
-updated: 2026-10-26
+updated: 2026-12-26
 ---
 
 This page is for people changing the app. [How it works](architecture.md) explains the design behind the code. The managed files, checks and release flow shared by every Avunu app are described in the [app standards documentation](https://docs.avunu.net/frappe-nix/docs/app-standards/); this page covers what is specific to this repository.
@@ -86,9 +86,14 @@ In the dev shell, `frappe-test --reuse-site` runs the same tests with coverage o
 
 These workflows are managed by frappe-nix (`frappe-init --sync` writes them) and call its shared workflows:
 
-- `ci.yml` runs on every pull request, every push to `develop` and once a day. Its checks are `ci / lint` (the pre-commit hooks, run with prek), `ci / typecheck`, `ci / test` (the Python tests with coverage) and `ci / marketplace` (the checks of `marketplace/listing.toml`).
+- `ci.yml` runs on every pull request, every push to `develop` or `version-16-hotfix` and once a day. Its checks are `ci / lint` (the pre-commit hooks, run with prek), `ci / typecheck`, `ci / test` (the Python tests with coverage) and `ci / marketplace` (the checks of `marketplace/listing.toml`).
 - `pr-policy.yml` adds `ci / pr-policy`, which checks a pull request's base, title and commits: conventional commits against `develop`.
-- `release.yml` runs release-please on `develop`. Merging its release pull request tags the version, writes `CHANGELOG.md`, and moves the `version-16` branch, which `bench get-app` installs from.
+- `develop` follows Frappe's `develop` (17) and makes no releases. `version-16-hotfix` is the Frappe 16 line, and a merged pull request on either branch is [carried to the other](https://docs.avunu.net/frappe-nix/docs/app-standards/ports/).
+
+Send a change to `develop`, unless it only applies to Frappe 16. Fixes, features and documentation are carried over once they merge; dependency and CI changes are not. A breaking change stays on `develop`. Add the `no-port` label before merging to keep a change on one branch.
+
+`release.yml` runs release-please on `version-16-hotfix`. Merging its release pull request tags the version, writes `CHANGELOG.md`, and moves the `version-16` branch, which `bench get-app` installs from.
+
 - `nightly.yml` runs the integration suites each night and is never a required check. `deps.yml` relocks and syncs after a dependency bump.
 
 `docs.yml` is this repository's own: it checks the documentation on every pull request that touches `docs/`.
