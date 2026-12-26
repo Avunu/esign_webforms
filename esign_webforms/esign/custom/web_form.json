@@ -145,7 +145,7 @@
     },
     {
       "depends_on": "eval:doc.esign_send_notification==1",
-      "description": "Select a Notification with Event set to 'Custom' for the same DocType. The signed PDF will be attached instead of regenerating the print.",
+      "description": "Select a Notification with Send Alert On set to Custom or Method for the same DocType. The signed PDF will be attached instead of regenerating the print.",
       "dt": "Web Form",
       "fieldname": "esign_notification",
       "fieldtype": "Link",

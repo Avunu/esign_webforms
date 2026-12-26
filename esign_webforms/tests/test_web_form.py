@@ -44,12 +44,14 @@ from esign_webforms.tests.utils import (
 	ensure_user,
 	form_data,
 	get_agreement,
+	log_exists,
 	make_agreement,
 	make_email_account,
 	make_pdf,
 	make_web_form,
 	share_key,
 	signing_request,
+	user_id,
 )
 
 PDF = make_pdf()
@@ -309,7 +311,7 @@ class TestSigningPage(EsignTestCase):
 
 	def test_owner_without_key_gets_the_signing_page(self):
 		# A portal user opening their own record from the web form list, as accept allows.
-		self.doc.db_set("owner", OUTSIDER)
+		self.doc.db_set("owner", user_id(OUTSIDER))
 		frappe.set_user(OUTSIDER)
 		self.assertIn("esign-layout", self.render())
 
@@ -464,7 +466,7 @@ class TestPrintHtml(EsignTestCase):
 
 	def test_owner_without_key_gets_the_print_html_through_the_web_form(self):
 		# The keyless owner the signing page admits must also get its preview.
-		self.doc.db_set("owner", OUTSIDER)
+		self.doc.db_set("owner", user_id(OUTSIDER))
 		frappe.set_user(OUTSIDER)
 		result = get_print_html(TEST_DOCTYPE, self.doc.name, web_form=self.web_form_name)
 		self.assertIn("Service agreement", result["print_html"])
@@ -480,7 +482,7 @@ class TestPrintHtml(EsignTestCase):
 			get_print_html(TEST_DOCTYPE, self.doc.name, web_form=self.web_form_name)
 
 	def test_only_an_esign_web_form_for_the_doctype_admits(self):
-		self.doc.db_set("owner", OUTSIDER)
+		self.doc.db_set("owner", user_id(OUTSIDER))
 		frappe.set_user(OUTSIDER)
 		with self.assertRaises(frappe.PermissionError):
 			get_print_html(TEST_DOCTYPE, self.doc.name, web_form="no-such-web-form")
@@ -531,7 +533,7 @@ class TestDownloadSignedPdf(EsignTestCase):
 
 	def test_owner_without_key_downloads_through_the_web_form(self):
 		file = self.attach_signed_pdf(is_private=0)
-		self.doc.db_set("owner", OUTSIDER)
+		self.doc.db_set("owner", user_id(OUTSIDER))
 		frappe.set_user(OUTSIDER)
 		with signing_request(method="GET"), self.assertRaises(frappe.PermissionError):
 			download_signed_pdf(TEST_DOCTYPE, self.doc.name)
@@ -559,9 +561,7 @@ class TestDownloadSignedPdf(EsignTestCase):
 		):
 			self.assertEqual(download_signed_pdf(TEST_DOCTYPE, self.doc.name, key=self.key), "sent")
 		self.assertTrue(send.call_args.args[0].startswith("/files/"))
-		self.assertTrue(
-			frappe.db.exists("Access Log", {"export_from": "File", "reference_document": file.name})
-		)
+		self.assertTrue(log_exists("Access Log", {"export_from": "File", "reference_document": file.name}))
 
 	def test_public_file_redirects(self):
 		file = self.attach_signed_pdf(is_private=0)
@@ -614,7 +614,8 @@ def make_notification(**kwargs: Any):
 			"name": name,
 			"subject": "Signed: {{ doc.title }}",
 			"document_type": TEST_DOCTYPE,
-			"event": "Custom",
+			"event": "Method",
+			"method": "esign_signed",
 			"channel": "Email",
 			"enabled": 1,
 			"message": "<p>{{ doc.name }} was signed</p>",
@@ -690,7 +691,7 @@ class TestAccept(EsignTestCase):
 		self.assertEqual(self.doc.signature, SIGNATURE)
 
 	def test_owner_updates_without_key(self):
-		self.doc.db_set("owner", OUTSIDER)
+		self.doc.db_set("owner", user_id(OUTSIDER))
 		frappe.set_user(OUTSIDER)
 		self.accept(form_data(self.doc, signature=SIGNATURE))
 		self.doc.reload()
@@ -710,7 +711,7 @@ class TestAccept(EsignTestCase):
 			self.accept(form_data(self.doc, signature=SIGNATURE), key=self.key)
 
 		self.assertEqual(seen[0], "Guest")
-		self.assertEqual(frappe.session.user, SIGNER)
+		self.assertEqual(frappe.session.user, user_id(SIGNER))
 
 	def test_anonymous_form_restores_the_user_when_saving_fails(self):
 		self.web_form.db_set("anonymous", 1)
@@ -720,7 +721,7 @@ class TestAccept(EsignTestCase):
 			self.assertRaises(frappe.ValidationError),
 		):
 			self.accept(form_data(self.doc, signature=SIGNATURE), key=self.key)
-		self.assertEqual(frappe.session.user, SIGNER)
+		self.assertEqual(frappe.session.user, user_id(SIGNER))
 
 	def test_submit_on_response_and_update_field(self):
 		self.web_form.db_set(
@@ -752,9 +753,7 @@ class TestAccept(EsignTestCase):
 			self.accept(form_data(self.doc, signature=SIGNATURE))
 		self.doc.reload()
 		self.assertEqual(self.doc.signature, SIGNATURE)
-		self.assertTrue(
-			frappe.db.exists("Error Log", {"method": ("like", "eSign: Failed to set field status%")})
-		)
+		self.assertTrue(log_exists("Error Log", {"method": ("like", "eSign: Failed to set field status%")}))
 
 	def test_updates_need_allow_edit(self):
 		web_form = self.reload_web_form()
@@ -1097,7 +1096,10 @@ class TestSigningJobs(EsignTestCase):
 			esign_web_form._send_esign_notification(
 				notification.name, self.doc, MagicMock(file_url="/files/x.pdf")
 			)
-		self.assertEqual(sendmail.call_args.kwargs["sender"], "eSign Test Outgoing <sales@example.com>")
+		# Frappe 17 takes the address from the email account, whatever is entered.
+		self.assertEqual(
+			sendmail.call_args.kwargs["sender"], f"eSign Test Outgoing <{notification.sender_email}>"
+		)
 		self.assertNotIn("eSign Audit Trail", sendmail.call_args.kwargs["message"])
 		self.assertEqual(frappe.db.get_value(TEST_DOCTYPE, self.doc.name, "rating"), 4)
 
@@ -1109,7 +1111,7 @@ class TestSigningJobs(EsignTestCase):
 				notification.name, self.doc, MagicMock(file_url="/files/x.pdf")
 			)
 		self.assertTrue(
-			frappe.db.exists("Error Log", {"method": "eSign: Document update failed after notification"})
+			log_exists("Error Log", {"method": "eSign: Document update failed after notification"})
 		)
 
 	def test_notification_without_recipients_sends_nothing(self):
@@ -1123,7 +1125,7 @@ class TestSigningJobs(EsignTestCase):
 	def test_misconfigured_notifications_are_logged_and_skipped(self):
 		cases = {
 			"eSign: Notification doctype mismatch": {"document_type": "ToDo"},
-			"eSign: Notification event not Custom": {"event": "New"},
+			"eSign: Notification event not Custom or Method": {"event": "New"},
 			"eSign: Notification disabled": {"enabled": 0},
 			"eSign: Notification channel not Email": {"channel": "System Notification"},
 		}
@@ -1135,12 +1137,12 @@ class TestSigningJobs(EsignTestCase):
 						notification.name, self.doc, MagicMock(file_url="/x")
 					)
 				sendmail.assert_not_called()
-				self.assertTrue(frappe.db.exists("Error Log", {"method": title}))
+				self.assertTrue(log_exists("Error Log", {"method": title}))
 
 	def test_notification_errors_are_logged(self):
 		esign_web_form._send_esign_notification("No Such Notification", self.doc, MagicMock(file_url="/x"))
 		self.assertTrue(
-			frappe.db.exists(
+			log_exists(
 				"Error Log",
 				{"method": f"eSign: Failed to send notification for {TEST_DOCTYPE} {self.doc.name}"},
 			)

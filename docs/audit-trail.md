@@ -53,7 +53,7 @@ The email is recorded as verified when it is the address the link was bound to. 
 
 With **Send Notification on Response** and a **Notification** set on the web form, the second job sends that Notification's email, rendered as Frappe renders it, with two changes: the signed PDF is attached instead of a fresh print, and an **eSign Audit Trail** table is added at the end of the message with the signer, email, verification, consent, signing time, IP address, user agent, signed fields and **PDF SHA-256**. The email is recorded on the document as a Communication. If the Notification sets a property after the alert, that is applied too.
 
-The Notification must be enabled, belong to the web form's DocType, and have **Send Alert On** Custom and **Channel** Email. Any other is skipped and an entry is written to the Error Log: see [Troubleshooting](troubleshooting.md#the-notification-is-not-sent).
+The Notification must be enabled, belong to the web form's DocType, and have **Send Alert On** Custom or Method and **Channel** Email. Any other is skipped and an entry is written to the Error Log: see [Troubleshooting](troubleshooting.md#the-notification-is-not-sent).
 
 ## Get the signed PDF
 

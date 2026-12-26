@@ -29,11 +29,6 @@
 {%- block navbar -%}{%- endblock -%}
 {%- block footer -%}{%- endblock -%}
 
-<!-- include icons -->
-{% include "public/icons/timeless/icons.svg" %}{# frappe-vulture:ignore -- frappe's own template, resolved on a bench #}
-{% include "public/icons/espresso/icons.svg" %}{# frappe-vulture:ignore -- frappe's own template, resolved on a bench #}
-
-
 {% block content %}
 <div class="esign-layout {{ 'esign-completed' if is_completed else '' }} {{ 'esign-force-mobile' if force_mobile else '' }}">
 	<!-- Header -->
@@ -50,23 +45,15 @@
 				{{ _("Sign Now") }}
 			</a>
 			<a href="{{ printview_url }}" target="_blank" class="btn btn-secondary btn-md">
-				{% if frappe_version.startswith('16') %}
-				<svg class="icon icon-sm"><use href="#es-line-download"></use></svg>
-				{% else %}
-				<i class="octicon octicon-desktop-download"></i>
-				{% endif %}
-				<span class="d-none d-sm-inline">{{ _("Download PDF") }}</span>
-				<span class="d-sm-none">{{ _("PDF") }}</span>
+				<svg class="icon icon-sm"><use href="#icon-download"></use></svg>
+				<span class="esign-label-long">{{ _("Download PDF") }}</span>
+				<span class="esign-label-short">{{ _("PDF") }}</span>
 			</a>
 			{% elif signed_pdf_url %}
 			<a href="{{ signed_pdf_url }}" target="_blank" class="btn btn-primary btn-sm">
-				{% if frappe_version.startswith('16') %}
-				<svg class="icon icon-sm"><use href="#es-line-download"></use></svg>
-				{% else %}
-				<i class="octicon octicon-desktop-download"></i>
-				{% endif %}
-				<span class="d-none d-sm-inline">{{ _("Download Signed Document") }}</span>
-				<span class="d-sm-none">{{ _("Download") }}</span>
+				<svg class="icon icon-sm"><use href="#icon-download"></use></svg>
+				<span class="esign-label-long">{{ _("Download Signed Document") }}</span>
+				<span class="esign-label-short">{{ _("Download") }}</span>
 			</a>
 			{% endif %}
 		</div>
@@ -144,7 +131,7 @@
 			<!-- Success State -->
 			<div class="esign-success-card">
 				<div class="esign-success-icon">
-					<svg class="icon icon-xl"><use href="#icon-solid-success"></use></svg>
+					<svg class="icon icon-xl"><use href="#icon-circle-check"></use></svg>
 				</div>
 				<h2 class="esign-success-title">{{ _("Document Signed") }}</h2>
 				<!-- <p class="esign-success-message">{{ _("This document has been signed. Thank you!") }}</p> -->
@@ -174,7 +161,7 @@
 					<h3>{{ _("Fill and Sign") }}</h3>
 					{% if esign_verified_email %}
 					<p class="esign-verified-email">
-						<svg class="icon icon-sm"><use href="#icon-solid-success"></use></svg>
+						<svg class="icon icon-sm"><use href="#icon-circle-check"></use></svg>
 						{{ _("Signing as {0}, verified by your email link").format(esign_verified_email | e) }}
 					</p>
 					{% endif %}
@@ -204,7 +191,7 @@
 					<h5>{{ _("Attachments") }}</h5>
 					{% for attachment in attachments %}
 					<a class="esign-attachment" href="{{ attachment.file_url }}" target="_blank">
-						<svg class="icon icon-sm"><use href="#icon-attachment"></use></svg>
+						<svg class="icon icon-sm"><use href="#icon-paperclip"></use></svg>
 						<span class="esign-attachment-name">{{ attachment.file_name }}</span>
 						<span class="esign-attachment-size">{{ attachment.file_size }}</span>
 					</a>
@@ -216,7 +203,7 @@
 			<!-- Post-submission success (hidden, shown via JS) -->
 			<div class="esign-success-card hide" id="esign-success-card">
 				<div class="esign-success-icon">
-					<svg class="icon icon-xl"><use href="#icon-solid-success"></use></svg>
+					<svg class="icon icon-xl"><use href="#icon-circle-check"></use></svg>
 				</div>
 				<h2 class="esign-success-title">{{ _(success_title) or _("Submitted") }}</h2>
 				<p class="esign-success-message">{{ _(success_message) or _("Thank you for signing this document.") }}</p>
