@@ -23,7 +23,7 @@ from esign_webforms.config import (
 	after_uninstall,
 	revert_field_options,
 )
-from esign_webforms.esign import can_esign, get_timeline_content, send_esign_email
+from esign_webforms.esign import audit_json, can_esign, get_timeline_content, send_esign_email
 from esign_webforms.esign.custom.email_template import EsignEmailTemplate, get_esign_email_templates
 from esign_webforms.esign.custom.web_form import EsignWebForm, get_bound_email
 from esign_webforms.tests.utils import (
@@ -31,6 +31,7 @@ from esign_webforms.tests.utils import (
 	TEST_DOCTYPE,
 	ensure_test_doctype,
 	ensure_user,
+	log_exists,
 	make_agreement,
 	make_email_account,
 	make_pdf,
@@ -294,7 +295,7 @@ class TestSendEsignEmail(EsignDeskTestCase):
 		):
 			self.send()
 		self.assertTrue(
-			frappe.db.exists(
+			log_exists(
 				"Error Log", {"method": f"eSign: Failed to send email for {TEST_DOCTYPE} {self.doc.name}"}
 			)
 		)
@@ -305,10 +306,10 @@ class TestSendEsignEmail(EsignDeskTestCase):
 			self.send()
 
 
-def desk_sprite_definitions(icon: str) -> int:
-	"""How many times the desk's icon sprites (app_include_icons) define the symbol id."""
+def sprite_definitions(icon: str, hook: str = "app_include_icons") -> int:
+	"""How many times the icon sprites of the hook (the desk's by default) define the symbol id."""
 	count = 0
-	for url in frappe.get_hooks("app_include_icons"):
+	for url in frappe.get_hooks(hook):
 		app, _, path = url.removeprefix("/assets/").partition("/")
 		with open(frappe.get_app_path(app, "public", path)) as f:
 			count += f.read().count(f'id="{icon}"')
@@ -439,7 +440,7 @@ class TestTimeline(EsignDeskTestCase):
 				"doctype": "Communication",
 				"communication_type": "eSign",
 				"subject": "Signed",
-				"content": json.dumps(audit),
+				"content": audit_json(audit),
 				"reference_doctype": TEST_DOCTYPE,
 				"reference_name": self.doc.name,
 			}
@@ -473,7 +474,17 @@ class TestTimeline(EsignDeskTestCase):
 		for classes, icon in icons:
 			self.assertIn("icon", classes.split(), icon)
 			self.assertTrue(icon.startswith("icon-"), icon)
-			self.assertEqual(desk_sprite_definitions(icon), 1, icon)
+			self.assertEqual(sprite_definitions(icon), 1, icon)
+
+	def test_signing_page_icons_are_in_the_website_sprites(self):
+		icons = set()
+		with open(frappe.get_app_path("esign_webforms", "templates", "esign_webforms.html")) as f:
+			icons.update(re.findall(r'<use href="#([^"]+)"', f.read()))
+		with open(frappe.get_app_path("esign_webforms", "public", "js", "controls", "signature.ts")) as f:
+			icons.update(f"icon-{name}" for name in re.findall(r'createIconHast\("([^"]+)"', f.read()))
+		self.assertGreaterEqual(len(icons), 7)
+		for icon in icons:
+			self.assertGreater(sprite_definitions(icon, "web_include_icons"), 0, icon)
 
 
 class TestEmailTemplate(EsignDeskTestCase):

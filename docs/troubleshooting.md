@@ -15,7 +15,7 @@ updated: 2026-10-26
 - **Bound links do not expire on their own.** They stop working when the document's share key expires, or all at once when the site's `encryption_key` changes.
 - **A form with no Signature field never shows as completed,** and a document whose signature fields are already filled opens as completed even if it was not signed through the app.
 - **Only allow Signing on Mobile goes by screen width,** not by touch support: the form is hidden on large screens and shown on small ones.
-- **Notifications** are sent only for an enabled Notification of the web form's DocType, with **Send Alert On** Custom and **Channel** Email. Others are skipped and an error is logged.
+- **Notifications** are sent only for an enabled Notification of the web form's DocType, with **Send Alert On** Custom or Method and **Channel** Email. Others are skipped and an error is logged.
 - **Old method paths.** Calls to the `esign.*` method paths of the app's earlier name still work through `override_whitelisted_methods`. They will be removed in a later release.
 
 ## Troubleshooting
@@ -77,13 +77,13 @@ The method can also answer "Missing required parameters for eSign email", "No va
 
 The signing went through but the Notification's email did not arrive. Look in the **Error Log** for one of these titles:
 
-| Error Log title                            | Fix                                                                                            |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| "eSign: Notification doctype mismatch"     | Pick a Notification whose **Document Type** is the web form's DocType.                         |
-| "eSign: Notification event not Custom"     | Set the Notification's **Send Alert On** to Custom.                                            |
-| "eSign: Notification disabled"             | Tick **Enabled** on the Notification.                                                          |
-| "eSign: Notification channel not Email"    | Set the Notification's **Channel** to Email.                                                   |
-| "eSign: Failed to send notification for …" | Rendering or sending failed; the entry has the error. Check the subject and message templates. |
+| Error Log title                                  | Fix                                                                                            |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| "eSign: Notification doctype mismatch"           | Pick a Notification whose **Document Type** is the web form's DocType.                         |
+| "eSign: Notification event not Custom or Method" | Set the Notification's **Send Alert On** to Custom, or to Method (Frappe 17 has no Custom).    |
+| "eSign: Notification disabled"                   | Tick **Enabled** on the Notification.                                                          |
+| "eSign: Notification channel not Email"          | Set the Notification's **Channel** to Email.                                                   |
+| "eSign: Failed to send notification for …"       | Rendering or sending failed; the entry has the error. Check the subject and message templates. |
 
 A Notification whose recipients resolve to nobody sends nothing and logs nothing.
 

@@ -17,6 +17,21 @@ from frappe.utils import cint, escape_html, now, validate_email_address
 ESIGN_COMMUNICATION_TYPE = "eSign"
 
 
+def session_user_email() -> str | None:
+	"""The logged-in user's email address (None for a guest). A user's ID is their email only up
+	to Frappe 16."""
+	if frappe.session.user in (None, "", "Guest"):
+		return None
+	email = frappe.db.get_value("User", frappe.session.user, "email")
+	return str(email) if email else None
+
+
+def audit_json(audit_data: dict) -> str:
+	"""The audit data as JSON, for a Communication's content. A `<` is written as an escape: what
+	the signer entered may look like HTML, which frappe cleans in that field, breaking the JSON."""
+	return json.dumps(audit_data).replace("<", "\\u003c")
+
+
 def _escape(value: object) -> str | None:
 	"""A stored audit value, HTML-escaped for the timeline card (None stays None)."""
 	return None if value is None else escape_html(str(value))
@@ -176,7 +191,7 @@ def _send_esign_message(
 
 	try:
 		# Resolve sender from email account if provided
-		sender = frappe.session.user
+		sender = session_user_email() or frappe.session.user
 		if email_account:
 			account_email = frappe.db.get_value("Email Account", email_account, "email_id")
 			if account_email:
@@ -280,8 +295,8 @@ def send_esign_email(
 	bcc_list = _split_addresses(bcc)
 
 	# Add current user to recipients if send_me_a_copy is True
-	if send_me_a_copy and frappe.session.user != "Guest":
-		user_email = str(frappe.db.get_value("User", frappe.session.user, "email"))
+	if send_me_a_copy:
+		user_email = session_user_email()
 		if user_email and user_email not in recipients_list:
 			bcc_list.append(user_email)
 
