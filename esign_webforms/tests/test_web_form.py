@@ -818,6 +818,30 @@ class TestAccept(EsignTestCase):
 		result, _enqueue = self.accept(data)
 		self.assertTrue(frappe.db.get_value(TEST_DOCTYPE, result.name, "attachment"))
 
+	def test_an_unpublished_form_takes_no_answers(self):
+		self.web_form.db_set("published", 0)
+		frappe.clear_document_cache("Web Form", self.web_form_name)
+		frappe.set_user("Guest")
+		with self.assertRaises(frappe.PermissionError):
+			self.accept(form_data(self.doc, signature=SIGNATURE), key=self.key)
+		self.doc.reload()
+		self.assertFalse(self.doc.signature)
+
+	def test_a_required_signature_cannot_be_left_out(self):
+		signature = next(f for f in self.web_form.web_form_fields if f.fieldname == "signature")
+		signature.db_set("reqd", 1)
+		frappe.clear_document_cache("Web Form", self.web_form_name)
+		frappe.set_user("Guest")
+		for values in ({}, {"signature": ""}):
+			with (
+				self.subTest(values=values),
+				self.assertRaisesRegex(frappe.ValidationError, "Mandatory Information missing"),
+			):
+				self.accept(form_data(self.doc, signer_email="signer@example.com", **values), key=self.key)
+		self.accept(form_data(self.doc, signature=SIGNATURE), key=self.key)
+		self.doc.reload()
+		self.assertEqual(self.doc.signature, SIGNATURE)
+
 	def test_form_without_esign_uses_frappes_accept(self):
 		self.web_form.db_set("esign_enabled", 0)
 		with patch("frappe.website.doctype.web_form.web_form.accept", return_value="base") as base:
