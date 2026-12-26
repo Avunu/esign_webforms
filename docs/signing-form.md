@@ -3,7 +3,7 @@ title: Set up a signing web form
 description: Prepare a DocType for signing, create its eSign web form, and add the email template that sends the link.
 nav_title: Set up signing
 order: 3
-updated: 2026-10-26
+updated: 2026-12-26
 ---
 
 A document is signed through a web form of its DocType. This page walks through the one-time set-up for a DocType: the Signature field, the eSign web form and an email template. Every setting is described in [Configuration](configuration.md).
@@ -32,7 +32,7 @@ A document is signed through a web form of its DocType. This page walks through 
 
    ![The eSign web form's settings: Submit on Response, Set Property After Response, the Signer Name Field and Signer Email Field that name the form fields the audit trail records, Require Verified Email and the Consent Text](screenshots/signer-settings-light.webp)
 
-7. Optionally, in **Notification Settings**, tick **Send Notification on Response** and pick a **Notification**. Create the Notification first: same **Document Type** as the web form, **Send Alert On** set to Custom, **Channel** Email, and **Enabled** ticked. Its recipients get the signed PDF and the audit trail.
+7. Optionally, in **Notification Settings**, tick **Send Notification on Response** and pick a **Notification**. Create the Notification first: same **Document Type** as the web form, **Send Alert On** set to Method, **Channel** Email, and **Enabled** ticked. Its recipients get the signed PDF and the audit trail.
 8. Save. Saving ticks **Allow editing after submit** for you, and refuses a **Set Property After Response**, **Signer Name Field** or **Signer Email Field** the app cannot use.
 
 The web form's own **Introduction**, **Submit button label**, **Success title**, **Success message** and **Success URL** shape the signing page too: see [Configuration](configuration.md#web-form).

@@ -33,6 +33,7 @@ from esign_webforms.esign.custom.web_form import (
 	record_signature,
 	validate_esign_key,
 )
+from esign_webforms.patches.v17_0 import move_notifications_to_method_event
 from esign_webforms.tests.utils import (
 	OUTSIDER,
 	PLACEHOLDER_SIGNATURE,
@@ -623,6 +624,24 @@ def make_notification(**kwargs: Any):
 			**kwargs,
 		}
 	).insert(ignore_permissions=True)
+
+
+class TestNotificationPatch(EsignTestCase):
+	"""The move to Frappe 17's Method event."""
+
+	def test_only_a_web_forms_custom_notification_is_moved(self):
+		linked = make_notification()
+		frappe.db.set_value("Notification", linked.name, "event", "Custom")
+		other = frappe.copy_doc(linked)
+		other.update({"name": "eSign Test Unlinked", "event": "Method"})
+		other.insert(ignore_permissions=True, set_name="eSign Test Unlinked")
+		frappe.db.set_value("Notification", other.name, "event", "Custom")
+		frappe.db.set_value("Web Form", self.web_form.name, "esign_notification", linked.name)
+
+		move_notifications_to_method_event.execute()
+
+		self.assertEqual(frappe.db.get_value("Notification", linked.name, "event"), "Method")
+		self.assertEqual(frappe.db.get_value("Notification", other.name, "event"), "Custom")
 
 
 class TestAccept(EsignTestCase):
