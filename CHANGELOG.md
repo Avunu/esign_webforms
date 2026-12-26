@@ -1,5 +1,12 @@
 # Changelog
 
+## [16.1.2](https://github.com/Avunu/esign_webforms/compare/v16.1.1...v16.1.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* prepare the signing page and its records for Frappe 17 ([#140](https://github.com/Avunu/esign_webforms/issues/140)) ([14c3ec3](https://github.com/Avunu/esign_webforms/commit/14c3ec34cbd55f043645fe3c5207ea8f7e5537d4))
+
 ## [16.1.1](https://github.com/Avunu/esign_webforms/compare/v16.1.0...v16.1.1) (2026-12-26)
 
 
