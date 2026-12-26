@@ -1,5 +1,12 @@
 # Changelog
 
+## [16.1.1](https://github.com/Avunu/esign_webforms/compare/v16.1.0...v16.1.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **web-form:** apply the web form's own checks to eSign submissions ([#138](https://github.com/Avunu/esign_webforms/issues/138)) ([5811174](https://github.com/Avunu/esign_webforms/commit/58111744b467b9222c35281b1e69843c2e7cee84))
+
 ## [16.1.0](https://github.com/Avunu/esign_webforms/compare/v16.0.0...v16.1.0) (2026-11-19)
 
 
