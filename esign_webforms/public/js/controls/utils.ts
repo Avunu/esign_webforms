@@ -93,7 +93,7 @@ export interface IconSize {
  * Creates a HAST node for an SVG icon compatible with Frappe's icon system.
  * Supports both standard icons (icon-*) and Espresso icons (es-*).
  *
- * @param icon_name - The name of the icon (e.g., "edit", "add", "es-line-reload")
+ * @param icon_name - The name of the icon (e.g., "pencil", "plus", "rotate-ccw")
  * @param size - Size preset ("xs", "sm", "md", "lg") or custom dimensions
  * @param icon_class - Additional class for the <use> element
  * @param icon_style - Additional inline styles for the <svg> element
@@ -101,16 +101,11 @@ export interface IconSize {
  * @returns HAST element node representing the SVG icon
  *
  * @example
- * // Standard icon
- * createIconHast("edit", "md")
- *
- * @example
- * // Espresso icon
- * createIconHast("es-line-reload", "sm")
+ * createIconHast("pencil", "md")
  *
  * @example
  * // Custom size
- * createIconHast("add", { width: "24px", height: "24px" })
+ * createIconHast("plus", { width: "24px", height: "24px" })
  */
 export function createIconHast(
 	icon_name: string,
@@ -120,9 +115,7 @@ export function createIconHast(
 	svg_class = "",
 ): HastElement {
 	let size_class = "";
-	const is_espresso = icon_name.startsWith("es-");
-
-	const href = is_espresso ? `#${icon_name}` : `#icon-${icon_name}`;
+	const href = `#icon-${icon_name}`;
 
 	if (typeof size === "object") {
 		icon_style += ` width: ${size.width}; height: ${size.height}`;
@@ -130,15 +123,7 @@ export function createIconHast(
 		size_class = `icon-${size}`;
 	}
 
-	// Determine SVG class based on icon type
-	let base_svg_class;
-	if (is_espresso) {
-		base_svg_class = icon_name.startsWith("es-solid") ? "es-icon es-solid" : "es-icon es-line";
-	} else {
-		base_svg_class = "icon";
-	}
-
-	const classes = [base_svg_class, svg_class, size_class].filter(Boolean);
+	const classes = ["icon", svg_class, size_class].filter(Boolean);
 
 	return {
 		type: "element",

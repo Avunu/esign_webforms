@@ -133,8 +133,8 @@ export class ControlSignature extends frappe.ui.form.ControlData {
 		const term = this.get_signature_term().toLowerCase();
 		const addText = __("Add your {0}", [term]);
 		const replaceText = __("Replace {0}", [term]);
-		const addIcon = createIconHast("es-line-add", "md");
-		const replaceIcon = createIconHast("es-line-edit", "md");
+		const addIcon = createIconHast("plus", "md");
+		const replaceIcon = createIconHast("pencil", "md");
 
 		const displayStructure: HastElement = {
 			type: "element",
@@ -407,7 +407,7 @@ export class ControlSignature extends frappe.ui.form.ControlData {
 															}
 														},
 													},
-													children: [createIconHast("es-line-reload", "sm")],
+													children: [createIconHast("rotate-ccw", "sm")],
 												},
 											],
 										},

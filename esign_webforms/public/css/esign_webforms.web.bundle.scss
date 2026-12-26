@@ -1,6 +1,9 @@
-@import "~bootstrap/scss/functions";
-@import "~bootstrap/scss/variables";
-@import "~bootstrap/scss/mixins/breakpoints";
+// The desk's screen widths. Frappe 17 no longer ships Bootstrap, whose mixins gave them.
+$sm: 576px;
+$below-sm: 575.98px;
+$lg: 992px;
+$below-lg: 991.98px;
+$below-xl: 1199.98px;
 
 // ============================================
 // eSign Layout
@@ -12,7 +15,7 @@
 		overflow: clip hidden !important; // Prevent double scrollbars
 		scroll-behavior: smooth;
 
-		@include media-breakpoint-down(md) {
+		@media (max-width: $below-lg) {
 			overflow-y: auto !important;
 		}
 	}
@@ -20,7 +23,7 @@
 	body {
 		overflow: hidden;
 
-		@include media-breakpoint-down(md) {
+		@media (max-width: $below-lg) {
 			// Don't use `overflow: auto` here — it creates a SECOND scroll
 			// container (body) beneath the viewport (which already scrolls via
 			// html's `overflow-y: auto`). Two nested scroll containers break
@@ -33,6 +36,19 @@
 	// Hide tooltips
 	.tooltip-content {
 		display: none !important;
+	}
+
+	// a button's label: the short one on a phone, the long one elsewhere
+	.esign-label-long {
+		@media (max-width: $below-sm) {
+			display: none;
+		}
+	}
+
+	.esign-label-short {
+		@media (min-width: $sm) {
+			display: none;
+		}
 	}
 
 	// give primary buttons white icons (primary stays blue in both themes)
@@ -72,7 +88,7 @@
 		z-index: 10;
 		min-height: 60px;
 
-		@include media-breakpoint-down(md) {
+		@media (max-width: $below-lg) {
 			padding: 0.5rem 1rem;
 			flex-direction: column;
 			gap: 0.5rem;
@@ -92,7 +108,7 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 
-		@include media-breakpoint-down(md) {
+		@media (max-width: $below-lg) {
 			white-space: normal;
 		}
 	}
@@ -102,7 +118,7 @@
 		color: var(--text-muted);
 		margin: 0.25rem 0 0;
 
-		@include media-breakpoint-down(md) {
+		@media (max-width: $below-lg) {
 			display: none;
 		}
 	}
@@ -132,7 +148,7 @@
 		flex: 1;
 		overflow: hidden;
 
-		@include media-breakpoint-down(lg) {
+		@media (max-width: $below-xl) {
 			flex-direction: column;
 		}
 	}
@@ -147,7 +163,7 @@
 		background-color: var(--bg-color);
 		padding: 1rem;
 
-		@include media-breakpoint-down(lg) {
+		@media (max-width: $below-xl) {
 			flex: none;
 			max-height: 50vh;
 			min-height: 300px;
@@ -199,7 +215,7 @@
 			min-height: 600px;
 		}
 
-		@include media-breakpoint-down(lg) {
+		@media (max-width: $below-xl) {
 			min-height: 400px;
 
 			embed {
@@ -258,7 +274,7 @@
 		border-left: 1px solid var(--border-color);
 		overflow-y: auto;
 
-		@include media-breakpoint-down(lg) {
+		@media (max-width: $below-xl) {
 			width: 100%;
 			flex: 1;
 			border-left: none;
@@ -296,7 +312,7 @@
 
 			.icon {
 				flex-shrink: 0;
-				color: var(--green-500);
+				stroke: var(--green-500);
 			}
 		}
 	}
@@ -421,7 +437,7 @@
 		.icon {
 			width: 64px;
 			height: 64px;
-			color: var(--green-500);
+			stroke: var(--green-500);
 		}
 	}
 
@@ -506,7 +522,7 @@
 	// Force Mobile State (hide form on desktop)
 	// ============================================
 	.esign-force-mobile {
-		@include media-breakpoint-up(lg) {
+		@media (min-width: $lg) {
 			.esign-form-card {
 				display: none;
 			}
@@ -520,7 +536,7 @@
 	// sidebar loses its own scroll context so anchor links (#esign-form)
 	// resolve against .esign-main or the viewport instead of the sidebar.
 	// ============================================
-	@include media-breakpoint-down(lg) {
+	@media (max-width: $below-xl) {
 		.esign-main {
 			overflow: auto;
 			scroll-behavior: smooth; // only matters here where main is scrollable
@@ -535,7 +551,7 @@
 	// ============================================
 	// Mobile Overrides
 	// ============================================
-	@include media-breakpoint-down(md) {
+	@media (max-width: $below-lg) {
 		.esign-layout {
 			height: auto;
 			min-height: 100vh;
@@ -592,7 +608,7 @@
 		align-items: center;
 		gap: 0.5rem;
 
-		@include media-breakpoint-down(md) {
+		@media (max-width: $below-lg) {
 			bottom: auto !important;
 			top: 20px !important;
 		}

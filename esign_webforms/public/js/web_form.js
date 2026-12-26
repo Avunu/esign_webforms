@@ -86,7 +86,7 @@ function bind_signer_field_options(frm) {
 }
 
 /**
- * Offer only enabled Custom-event notifications for the web form's doctype.
+ * Offer only enabled Custom and Method notifications for the web form's doctype.
  * @param {frappe.ui.form.Form<"Web Form">} frm
  */
 function set_notification_query(frm) {
@@ -94,7 +94,7 @@ function set_notification_query(frm) {
 		return {
 			filters: {
 				document_type: frm.doc.doc_type,
-				event: "Custom",
+				event: ["in", ["Custom", "Method"]],
 				enabled: 1,
 			},
 		};
