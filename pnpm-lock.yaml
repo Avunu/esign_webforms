@@ -189,8 +189,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/dancing-script':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/great-vibes':
         specifier: ^5.3.1
         version: 5.3.1
@@ -281,8 +281,8 @@ packages:
   '@fontsource/caveat@5.3.1':
     resolution: {integrity: sha512-iLWolDy4/kxYfQBOOfiTDNqTCKuGon5sU29GDXPyYJbR3FZABOpjQf+FTnEFhv7yCIY6klQZ1ex6oBi3umnSsQ==}
 
-  '@fontsource/dancing-script@5.3.1':
-    resolution: {integrity: sha512-BwWzi5Q+zNZkjrGdO0Ttwjnp5VgM6O3tSyeiyZzZFhTmXI2l2CLC3cpqYwBnstcCYezylbgK6dJPbwur6NkW2Q==}
+  '@fontsource/dancing-script@6.0.0':
+    resolution: {integrity: sha512-FFKoxr7F3opEDsgxKnQrm/Dcw3xjRDj0ACICZcadr/H1aeZka/NQDiULI6JFh09vyj8sLULVts5r12VvSXB8Aw==}
 
   '@fontsource/great-vibes@5.3.1':
     resolution: {integrity: sha512-5EebbH7ArbGPjQUjbrJso1LmLyVC/ONpDKc3+C3GT3mfgfWfMu94KbuoyEcnbRCx2ti/LkksmSCHnri3ZhE27A==}
@@ -1215,7 +1215,7 @@ snapshots:
 
   '@fontsource/caveat@5.3.1': {}
 
-  '@fontsource/dancing-script@5.3.1': {}
+  '@fontsource/dancing-script@6.0.0': {}
 
   '@fontsource/great-vibes@5.3.1': {}
 
