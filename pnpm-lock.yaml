@@ -195,8 +195,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/pacifico':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       hast-util-to-dom:
         specifier: ^4.1.0
         version: 4.1.0
@@ -287,8 +287,8 @@ packages:
   '@fontsource/great-vibes@5.3.1':
     resolution: {integrity: sha512-5EebbH7ArbGPjQUjbrJso1LmLyVC/ONpDKc3+C3GT3mfgfWfMu94KbuoyEcnbRCx2ti/LkksmSCHnri3ZhE27A==}
 
-  '@fontsource/pacifico@5.3.1':
-    resolution: {integrity: sha512-t6Eh849ji8bdklgZONk3s2ycykL5cBwzFInPBtAgoEOBZDwzRxj44xw93nP8FfORqc5k3GNIJe/8N1rMNVKPuQ==}
+  '@fontsource/pacifico@6.0.0':
+    resolution: {integrity: sha512-OBnAFl78P4DtmC8f78dR/jcKH8nPaTykrGOfYeGAjPaNrnleX7rKw/n2JaWB5Tw3N6mqaYO3Si+qehj1uPk34Q==}
 
   '@oxc-project/types@0.164.0':
     resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
@@ -1219,7 +1219,7 @@ snapshots:
 
   '@fontsource/great-vibes@5.3.1': {}
 
-  '@fontsource/pacifico@5.3.1': {}
+  '@fontsource/pacifico@6.0.0': {}
 
   '@oxc-project/types@0.164.0': {}
 
