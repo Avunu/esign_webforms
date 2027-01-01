@@ -201,8 +201,8 @@ importers:
         specifier: ^4.1.0
         version: 4.1.0
       signature_pad:
-        specifier: ^5.1.11
-        version: 5.1.11
+        specifier: ^5.1.12
+        version: 5.1.12
     devDependencies:
       '@types/hast':
         specifier: ^3.0.4
@@ -1040,8 +1040,8 @@ packages:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
 
-  signature_pad@5.1.11:
-    resolution: {integrity: sha512-3iQedv1H7aJHQ/DHBTUzKBUcOJ27u7eelDFGpNUEisitF+SzIWXlHkgmZkm+TMTOsfO0mVDnVVZZIGOB/yL5rw==}
+  signature_pad@5.1.12:
+    resolution: {integrity: sha512-OpD/6Qk1KuyUNGEgvA1+Sr7EK5OIPzHcCtgP3C2ppJx14ywMSrc8bqRJhU7SappppwpEmS9k2g2xle8unAHUuQ==}
 
   source-map-js@1.3.0:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
@@ -1713,7 +1713,7 @@ snapshots:
 
   signal-exit@4.1.0: {}
 
-  signature_pad@5.1.11: {}
+  signature_pad@5.1.12: {}
 
   source-map-js@1.3.0: {}
 
