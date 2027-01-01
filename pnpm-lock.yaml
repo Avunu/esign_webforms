@@ -192,8 +192,8 @@ importers:
         specifier: ^6.0.1
         version: 6.0.1
       '@fontsource/great-vibes':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.2
+        version: 6.0.2
       '@fontsource/pacifico':
         specifier: ^6.0.1
         version: 6.0.1
@@ -284,8 +284,8 @@ packages:
   '@fontsource/dancing-script@6.0.1':
     resolution: {integrity: sha512-RgfNQfGXlg59ujHe0qSFocNPswssqlQLkSre4ZHzfwoGmRzNeMz49PuVvk0pNEnET5rau3F6QuKOOSI2k3G99A==}
 
-  '@fontsource/great-vibes@5.3.1':
-    resolution: {integrity: sha512-5EebbH7ArbGPjQUjbrJso1LmLyVC/ONpDKc3+C3GT3mfgfWfMu94KbuoyEcnbRCx2ti/LkksmSCHnri3ZhE27A==}
+  '@fontsource/great-vibes@6.0.2':
+    resolution: {integrity: sha512-XDjN4yjXVnkIwioaoGd1a5wEO8Rz/Gm7pZ9tqWlprraQowo5iPAhEiWViMxdGBCxFHuedCk/ImsRVBUDeW3SoA==}
 
   '@fontsource/pacifico@6.0.1':
     resolution: {integrity: sha512-mZqtyGDYkgXwrQvL4iopLuvKioNXyruQQIg/4Bv+O48MNMcarWXTK5FtiNpcI5KN6mtBFaJ8Zno3/3PZ+XP82g==}
@@ -1217,7 +1217,7 @@ snapshots:
 
   '@fontsource/dancing-script@6.0.1': {}
 
-  '@fontsource/great-vibes@5.3.1': {}
+  '@fontsource/great-vibes@6.0.2': {}
 
   '@fontsource/pacifico@6.0.1': {}
 
