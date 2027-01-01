@@ -143,7 +143,7 @@ export class ControlSignature extends frappe.ui.form.ControlData {
 			ref: "display_wrapper",
 			data: {
 				onclick: () => {
-					if (this.get_status() === "Write") {
+					if (this.is_editable()) {
 						this.show_dialog();
 					}
 				},
@@ -1133,20 +1133,29 @@ export class ControlSignature extends frappe.ui.form.ControlData {
 		this.set_input(value);
 	}
 
+	/** Whether the user may sign here, by the same rule the base control uses. */
+	is_editable(): boolean {
+		return this.get_status() === "Write" && !this.read_only_because_of_fetch_from();
+	}
+
 	override refresh_input(): void {
 		// Call base class to handle label, description, mandatory styling, etc.
 		super.refresh_input();
+
+		// A read-only field shows its value as text, which for a signature is the base64 of
+		// the image. Show the drawn signature instead, as frappe's own control does.
+		if (this.get_status() !== "None" && !this.is_editable()) {
+			this.make_input();
+			this.input_area.classList.remove("hide");
+			this.disp_area?.classList.add("hide");
+		}
 
 		// Now safe to render our custom display
 		this.render_display();
 
 		// Update read-only state
 		if (this.display_wrapper) {
-			if (this.get_status() !== "Write") {
-				this.display_wrapper.classList.add("readonly");
-			} else {
-				this.display_wrapper.classList.remove("readonly");
-			}
+			this.display_wrapper.classList.toggle("readonly", !this.is_editable());
 		}
 	}
 }
