@@ -18,12 +18,12 @@
 		"check": "pnpm -s run format:check && pnpm -s run lint && pnpm -s run lint:css && pnpm -s run typecheck"
 	},
 	"dependencies": {
-		"@fontsource/caveat": "^5.3.1",
+		"@fontsource/caveat": "^6.0.1",
 		"@fontsource/dancing-script": "^6.0.1",
 		"@fontsource/great-vibes": "^6.0.2",
 		"@fontsource/pacifico": "^6.0.1",
 		"hast-util-to-dom": "^4.1.0",
-		"signature_pad": "^5.1.11"
+		"signature_pad": "^5.1.12"
 	},
 	"devDependencies": {
 		"@types/hast": "^3.0.4",
