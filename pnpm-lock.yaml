@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@fontsource/caveat':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource/dancing-script':
         specifier: ^6.0.1
         version: 6.0.1
@@ -278,8 +278,8 @@ packages:
     peerDependencies:
       postcss-selector-parser: ^7.1.1
 
-  '@fontsource/caveat@5.3.1':
-    resolution: {integrity: sha512-iLWolDy4/kxYfQBOOfiTDNqTCKuGon5sU29GDXPyYJbR3FZABOpjQf+FTnEFhv7yCIY6klQZ1ex6oBi3umnSsQ==}
+  '@fontsource/caveat@6.0.1':
+    resolution: {integrity: sha512-0PrZRH4CLrUEo4xCzqQK8xIRxY+zl7ZrJiN4y117TvqEDR2ft2VmHoFgqaw0BoFvw/P8K0MeXi3gCcx9i2ubeA==}
 
   '@fontsource/dancing-script@6.0.1':
     resolution: {integrity: sha512-RgfNQfGXlg59ujHe0qSFocNPswssqlQLkSre4ZHzfwoGmRzNeMz49PuVvk0pNEnET5rau3F6QuKOOSI2k3G99A==}
@@ -1213,7 +1213,7 @@ snapshots:
     dependencies:
       postcss-selector-parser: 7.2.1
 
-  '@fontsource/caveat@5.3.1': {}
+  '@fontsource/caveat@6.0.1': {}
 
   '@fontsource/dancing-script@6.0.1': {}
 
