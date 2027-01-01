@@ -1,5 +1,25 @@
 # Changelog
 
+## [16.1.3](https://github.com/Avunu/esign_webforms/compare/v16.1.2...v16.1.3) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** bump @fontsource/dancing-script from 5.3.1 to 6.0.0 ([#164](https://github.com/Avunu/esign_webforms/issues/164)) ([a536e93](https://github.com/Avunu/esign_webforms/commit/a536e938a7ff4777a5cc28a8dd3a5a144435d282))
+* **deps:** bump @fontsource/great-vibes from 5.3.1 to 6.0.2 ([#166](https://github.com/Avunu/esign_webforms/issues/166)) ([fdce23a](https://github.com/Avunu/esign_webforms/commit/fdce23acaecfcd99256439583a26b8356a01feed))
+* **deps:** bump @fontsource/pacifico from 5.3.1 to 6.0.0 ([#169](https://github.com/Avunu/esign_webforms/issues/169)) ([21932cc](https://github.com/Avunu/esign_webforms/commit/21932cc3cbc28c7efd0997c8c1f95967021ef8c7))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml ([924baf5](https://github.com/Avunu/esign_webforms/commit/924baf5bbe62a402e8d25eadbae54145dd2d4ec4))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml ([9e33b67](https://github.com/Avunu/esign_webforms/commit/9e33b677dbd47b0dbe62ad48978c2223c9e1896f))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml from 0.4.2 to 0.7.0 in the actions group ([#145](https://github.com/Avunu/esign_webforms/issues/145)) ([9e33b67](https://github.com/Avunu/esign_webforms/commit/9e33b677dbd47b0dbe62ad48978c2223c9e1896f))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml from 0.7.0 to 0.8.0 in the actions group ([#174](https://github.com/Avunu/esign_webforms/issues/174)) ([924baf5](https://github.com/Avunu/esign_webforms/commit/924baf5bbe62a402e8d25eadbae54145dd2d4ec4))
+* **deps:** bump https://github.com/agritheory/test_utils ([fb66c9d](https://github.com/Avunu/esign_webforms/commit/fb66c9d1acdfebb09963af17f362088f711871df))
+* **deps:** bump https://github.com/agritheory/test_utils from v1.31.1 to 1.31.2 in the test-utils group ([#149](https://github.com/Avunu/esign_webforms/issues/149)) ([fb66c9d](https://github.com/Avunu/esign_webforms/commit/fb66c9d1acdfebb09963af17f362088f711871df))
+* **deps:** bump signature_pad ([85a21bf](https://github.com/Avunu/esign_webforms/commit/85a21bf0bb0380bdc98ff9f8cf57231f806d3b17))
+* **deps:** bump signature_pad from 5.1.9 to 5.1.10 in the production group ([#162](https://github.com/Avunu/esign_webforms/issues/162)) ([85a21bf](https://github.com/Avunu/esign_webforms/commit/85a21bf0bb0380bdc98ff9f8cf57231f806d3b17))
+* **deps:** bump the production group across 1 directory with 3 updates ([#175](https://github.com/Avunu/esign_webforms/issues/175)) ([36036fa](https://github.com/Avunu/esign_webforms/commit/36036fac022f8e2725e3a3b70375f797b0e692f8))
+* show the signature on read-only forms, not its base64 text ([#180](https://github.com/Avunu/esign_webforms/issues/180)) ([c2dbe99](https://github.com/Avunu/esign_webforms/commit/c2dbe9980f36eea4d9da663955d16c8abab6257e))
+* show the signature on read-only forms, not its base64 text ([#181](https://github.com/Avunu/esign_webforms/issues/181)) ([c2dbe99](https://github.com/Avunu/esign_webforms/commit/c2dbe9980f36eea4d9da663955d16c8abab6257e))
+
 ## [16.1.2](https://github.com/Avunu/esign_webforms/compare/v16.1.1...v16.1.2) (2026-12-26)
 
 
