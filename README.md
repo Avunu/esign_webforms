@@ -95,7 +95,7 @@ All limitations, and the messages the app shows with their fixes, are in [docs/t
 
 - Documentation: [docs.avunu.net/esign-webforms/](https://docs.avunu.net/esign-webforms/)
 - Bug reports and questions: [GitHub issues](https://github.com/Avunu/esign_webforms/issues)
-- E-mail: <mail@avu.nu>
+- E-mail: <mail@avunu.net>
 
 <!-- frappe-nix:end support -->
 
