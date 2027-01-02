@@ -5,7 +5,7 @@ app_name = "esign_webforms"
 app_title = "eSign Web Forms"
 app_publisher = "Avunu LLC"
 app_description = "Electronic signatures on Frappe documents through web forms, with signed PDFs"
-app_email = "mail@avu.nu"
+app_email = "mail@avunu.net"
 app_license = "MIT"
 
 # Frappe's About dialog takes the logo from here. not_listed keeps the app off the apps screen.
