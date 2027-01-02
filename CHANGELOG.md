@@ -1,5 +1,14 @@
 # Changelog
 
+## [16.1.4](https://github.com/Avunu/esign_webforms/compare/v16.1.3...v16.1.4) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** bump @fontsource/caveat from 5.3.1 to 6.0.1 ([#187](https://github.com/Avunu/esign_webforms/issues/187)) ([4ec989e](https://github.com/Avunu/esign_webforms/commit/4ec989eef495fa02b093a8faac9273c101b24990))
+* **deps:** bump signature_pad ([cb3cf6a](https://github.com/Avunu/esign_webforms/commit/cb3cf6ad6c2e23f09b643241a25f33cbbaa26e40))
+* **deps:** bump signature_pad from 5.1.11 to 5.1.12 in the production group ([#186](https://github.com/Avunu/esign_webforms/issues/186)) ([cb3cf6a](https://github.com/Avunu/esign_webforms/commit/cb3cf6ad6c2e23f09b643241a25f33cbbaa26e40))
+
 ## [16.1.3](https://github.com/Avunu/esign_webforms/compare/v16.1.2...v16.1.3) (2027-01-01)
 
 
